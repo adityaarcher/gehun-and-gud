@@ -16,11 +16,6 @@ Open `index.html` in a browser.
 ## Before real use
 Check `WHATSAPP_NUMBER` in `script.js` and replace the sample prices, timings and address.
 
-## AI prompt log
-1. "Build a website by following all the instructions strictly, so we will do week 1 and week 2
-   of work together and push on GitHub. Keep in mind that we have to make the link accessible."
-   (given with the offer letter and project guidelines; the AI planned, wrote and tested the first version)
 
-Add your own follow-up prompts here as you improve the site.
 
 See [week1-planning.md](week1-planning.md) for research and planning.
