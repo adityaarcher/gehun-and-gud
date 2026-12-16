@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://adityaarcher.github.io/gehun-and-gud/sitemap.xml

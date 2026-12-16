@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gehun &amp; Gud Bakehouse | Fresh bread and cakes (demo)</title>
+  <meta name="description" content="A demo website for a neighbourhood bakery: daily oven timings, breads, sweet bakes, custom cakes and WhatsApp order enquiries.">
+  <meta name="theme-color" content="#3B2318">
+  <link rel="canonical" href="https://adityaarcher.github.io/gehun-and-gud/">
+  <meta property="og:url" content="https://adityaarcher.github.io/gehun-and-gud/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Gehun &amp; Gud Bakehouse (demo)">
+  <meta property="og:description" content="See what is fresh from the oven and send an order enquiry on WhatsApp.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="#home">Gehun &amp; Gud</a>
+      <nav aria-label="Main">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="home" class="hero">
+      <div class="wrap split">
+        <div>
+          <h1>Bread is out of the oven at seven.</h1>
+          <p class="lead">A small neighbourhood bakehouse for whole-wheat loaves, jaggery bakes and cakes made to order.</p>
+          <p class="actions">
+            <a class="btn" href="#contact">Order or ask</a>
+            <a class="btn ghost" href="#services">See the menu</a>
+          </p>
+          <p class="note">Demo website: the business, prices and timings are sample data.</p>
+        </div>
+        <div class="board">
+          <h2>Today's oven</h2>
+          <ol id="timetable">
+            <li data-time="07:00"><time datetime="07:00">7:00 am</time><span>Whole-wheat loaf and pav</span></li>
+            <li data-time="10:30"><time datetime="10:30">10:30 am</time><span>Jaggery banana cake</span></li>
+            <li data-time="13:00"><time datetime="13:00">1:00 pm</time><span>Jeera biscuits and nankhatai</span></li>
+            <li data-time="16:30"><time datetime="16:30">4:30 pm</time><span>Veg puffs and buns</span></li>
+          </ol>
+          <p id="oven-status" role="status">Baked in four rounds, every day.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap split">
+        <h2>About the bakehouse</h2>
+        <div>
+          <p>Gehun means wheat and gud means jaggery. The idea is simple: bake in small rounds through the day, so what you carry home is still fresh.</p>
+          <p>Doughs rest overnight, sweet bakes lean on jaggery, and the counter lists what is coming next so you can time your visit.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <h2>Services and menu</h2>
+        <div class="menu">
+          <article>
+            <h3>Daily breads</h3>
+            <dl>
+              <dt>Whole-wheat loaf</dt><dd>₹60</dd>
+              <dt>Pav, pack of 6</dt><dd>₹40</dd>
+              <dt>Multigrain loaf</dt><dd>₹80</dd>
+            </dl>
+          </article>
+          <article>
+            <h3>Sweet and savoury bakes</h3>
+            <dl>
+              <dt>Jaggery banana cake, slice</dt><dd>₹45</dd>
+              <dt>Nankhatai, 250 g</dt><dd>₹120</dd>
+              <dt>Veg puff</dt><dd>₹30</dd>
+            </dl>
+          </article>
+          <article>
+            <h3>Cakes to order</h3>
+            <dl>
+              <dt>Chocolate cake, 500 g</dt><dd>₹400</dd>
+              <dt>Fruit cake, 500 g</dt><dd>₹450</dd>
+              <dt>Party order</dt><dd>Ask us</dd>
+            </dl>
+            <p>Please order cakes one day ahead.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap split">
+        <div>
+          <h2>Contact us</h2>
+          <p>Fill in the form and it opens WhatsApp with your message written for you. Nothing is sent until you press send there.</p>
+          <p><a class="btn leaf" id="wa-direct" href="https://wa.me/916364710983?text=Hello%2C%20I%20have%20a%20question%20about%20an%20order." target="_blank" rel="noopener">Chat on WhatsApp</a></p>
+          <p><strong>Hours:</strong> 7 am to 8 pm, all days<br><strong>Location:</strong> Sample address, Ghaziabad</p>
+        </div>
+        <form id="enquiry" novalidate>
+          <label for="name">Your name</label>
+          <input id="name" name="name" autocomplete="name" required minlength="2" aria-describedby="name-err">
+          <p class="err" id="name-err"></p>
+
+          <label for="phone">Mobile number</label>
+          <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" required pattern="[6-9][0-9]{9}" aria-describedby="phone-err">
+          <p class="err" id="phone-err"></p>
+
+          <label for="item">What do you need?</label>
+          <select id="item" name="item">
+            <option>Daily bread</option>
+            <option>Sweet or savoury bakes</option>
+            <option>Cake to order</option>
+            <option>Something else</option>
+          </select>
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" required aria-describedby="message-err"></textarea>
+          <p class="err" id="message-err"></p>
+
+          <button class="btn" type="submit">Continue on WhatsApp</button>
+          <p id="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Gehun &amp; Gud Bakehouse. A demo project built by Aditya Mishra with AI-assisted coding.</p>
+    </div>
+  </footer>
+</body>
+</html>
