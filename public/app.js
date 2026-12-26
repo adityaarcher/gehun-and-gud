@@ -118,12 +118,12 @@ function refreshBuy(id, focusAfter) {
 function card(p, compact = false) {
   if (compact) {
     return h("div", { class: "mini" },
-      h("img", { src: p.image, alt: p.name, loading: "lazy", width: "400", height: "300" }),
+      h("img", { src: p.image, alt: p.name, loading: "lazy", width: "680", height: "400" }),
       h("div", {}, h("h3", {}, p.name), h("p", {}, `${p.unit} · ${rupees(p.price)}`), p.notice ? h("span", { class: "tag" }, "Order a day ahead") : null),
       h("div", { class: "buy", "data-buy": p.id }, ...buyArea(p)));
   }
   return h("article", { class: "card" },
-    h("img", { src: p.image, alt: p.name, loading: "lazy", width: "400", height: "300" }),
+    h("img", { src: p.image, alt: p.name, loading: "lazy", width: "680", height: "400" }),
     h("div", { class: "card-body" },
       h("h3", {}, p.name),
       h("p", { class: "meta" }, `${p.unit} · ${p.category}`),

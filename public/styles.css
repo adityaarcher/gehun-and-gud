@@ -72,7 +72,7 @@ input, select, textarea { width: 100%; font: inherit; color: inherit; background
 .tabs button[aria-pressed="true"] { background: var(--crust); color: #fff; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); gap: 1.5rem; }
 .card { display: flex; flex-direction: column; background: var(--flour); border-radius: 1rem; overflow: hidden; border: 1px solid var(--line); }
-.card img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.card img { display: block; width: 100%; height: auto; aspect-ratio: 17 / 10; object-fit: cover; }
 .card-body { display: flex; flex-direction: column; gap: .35rem; padding: 1rem; flex: 1; }
 .card h3 { margin: 0; }
 .meta { margin: 0; font-size: .9rem; color: #5b463c; }

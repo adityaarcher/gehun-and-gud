@@ -6,7 +6,7 @@ const items = [
   ["Pav", "Breads", "Pillowy dinner buns, baked in a tray so they pull apart warm. Made for pav bhaji and vada pav.", 40, "pack of 6", "pav", "buns soft pav bhaji vada"],
   ["Multigrain loaf", "Breads", "Dense, nutty loaf with oats, flax, sunflower and sesame seeds.", 80, "400 g loaf", "multigrain-loaf", "multigrain healthy seeds fibre"],
   ["Garlic bread", "Breads", "Crisp baguette slices with garlic butter and parsley. Best eaten the same day.", 70, "4 slices", "garlic-bread", "garlic butter snack party"],
-  ["Nankhatai", "Biscuits and rusks", "Crumbly ghee shortbread cookies with cardamom and a pistachio on top.", 120, "250 g", "nankhatai", "cookie ghee cardamom tea gift"],
+  ["Nankhatai", "Biscuits and rusks", "Crumbly ghee shortbread cookies with cardamom and an almond flake on top.", 120, "250 g", "nankhatai", "cookie ghee cardamom tea gift"],
   ["Jeera biscuits", "Biscuits and rusks", "Salty-sweet cumin biscuits that go with a hot cup of chai.", 90, "250 g", "jeera-biscuits", "cumin salty tea chai"],
   ["Atta rusk", "Biscuits and rusks", "Twice-baked whole-wheat rusk for dunking in tea.", 100, "250 g", "atta-rusk", "rusk tea chai whole wheat"],
   ["Jaggery banana cake", "Cakes and pastries", "Moist banana cake sweetened with jaggery and topped with walnuts.", 45, "1 slice", "banana-cake", "jaggery banana sweet slice"],

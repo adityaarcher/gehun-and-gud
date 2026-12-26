@@ -16,7 +16,7 @@ The business, products, prices and address are sample data.
 **Shop owner (`/admin`, password protected)**
 - Overview: orders and sales today, new orders waiting, best sellers
 - Orders: list, filter by status, view details, change status (new, preparing, ready, completed, cancelled), CSV export
-- Products: add, edit, hide from the shop, delete, and upload a real photo for each product
+- Products: add, edit, hide from the shop, delete, and upload a new photo for each product
 - Customer messages: read and mark as handled
 
 ## Tech
@@ -48,7 +48,7 @@ server/seed.js       The 15 sample products
 server/assistant.js  Recommender + optional AI reply
 server/config.js     Shop name, categories, statuses, WhatsApp number
 public/              Website files (index.html, styles.css, app.js) and admin (admin.html, admin.js)
-public/images/products/   Placeholder illustrations (scripts/make_images.py). Real photos replace them, see docs/PHOTOS.md
+public/images/products/   Product images (.jpg) plus placeholder illustrations (.svg) used only if an image is missing. See docs/PHOTOS.md
 tests/api.test.js    Automated tests
 docs/                DEPLOY.md (go live), PHOTOS.md (add real photos), EXPLAIN.md (how it works, for presentations)
 render.yaml          One-click deploy settings for Render
@@ -89,9 +89,10 @@ If the server has a `GEMINI_API_KEY`, an AI model also writes the short friendly
 If the key is missing or the AI service fails, the page falls back to the local reply. The AI path needs a key and internet access,
 so it was not run in the automated tests; the local path is fully tested.
 
-## Photos
-The shop uses real photos. Until a photo is added, a placeholder illustration with the same name is shown. See [docs/PHOTOS.md](docs/PHOTOS.md) for where to get licensed photos and the two ways to add them.
-Photo credits are listed in that file.
+## Product images
+The 15 product images in `public/images/products/` are food images supplied by the project author, cropped from one sheet and resized for fast loading.
+If an image file is missing, the shop shows the placeholder illustration with the same name (made by `scripts/make_images.py`).
+The owner can replace any image from the admin dashboard, and `docs/PHOTOS.md` explains both ways to do it and lists the credits.
 
 ## Limits (honest list)
 - Demo data, so no real payments. Customers pay at pickup or delivery. Online payment is a future improvement.

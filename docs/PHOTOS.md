@@ -1,7 +1,8 @@
-# Adding real food photos
+# Product images and how to replace them
 
-The shop shows a photo for each product. Until a photo exists, it shows a simple illustration with the same name,
-so the shop never has a broken picture. There are two ways to add photos. Use either one, or both.
+The shop shows an image for each product. The 15 current images are food images supplied by the project author.
+If an image file is missing, the shop shows a simple illustration with the same name, so there is never a broken picture.
+To replace an image with another photo, use either method below, or both.
 
 ## Where to get photos you may use
 - **Your own photos** of real bakery items are best. There is no licence question.
@@ -47,5 +48,5 @@ A `.jpg` photo is used instead of the illustration automatically.
 Keep each file under about 300 KB so the page stays fast. Free tools such as squoosh.app can shrink a photo.
 
 ## Photo credits
-Add one line per photo here, for example: `Pav: photo by NAME on Pexels`.
-(Not filled in yet.)
+The 15 current product images were supplied by the project author, Aditya Mishra, and cropped from a single image sheet.
+If you replace any of them with stock photos, add one line per photo here, for example: `Pav: photo by NAME on Pexels`.

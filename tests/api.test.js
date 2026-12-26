@@ -196,10 +196,18 @@ test("photos: upload is admin-only, validated, stored in the database and served
 });
 
 test("missing photo falls back to the illustration with the same name", async () => {
-  const jpg = await fetch(base + "/images/products/pav.jpg");
-  assert.equal(jpg.status, 200);
-  assert.match(jpg.headers.get("content-type"), /svg/);
+  const fs = require("node:fs"), path = require("node:path");
+  const svg = path.join(__dirname, "..", "public", "images", "products", "zz-fallback-test.svg");
+  fs.writeFileSync(svg, '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"/>');
+  try {
+    const res = await fetch(base + "/images/products/zz-fallback-test.jpg");
+    assert.equal(res.status, 200);
+    assert.match(res.headers.get("content-type"), /svg/);
+  } finally { fs.unlinkSync(svg); }
   assert.equal((await fetch(base + "/images/products/does-not-exist.jpg")).status, 404);
+  const real = await fetch(base + "/images/products/pav.jpg");
+  assert.equal(real.status, 200);
+  assert.match(real.headers.get("content-type"), /jpeg/, "a real photo is served when it exists");
 });
 
 test("deleting a product keeps past orders readable", async () => {
