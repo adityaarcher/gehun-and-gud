@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gehun &amp; Gud Bakehouse | Order fresh bread, cakes and bakes online (demo)</title>
+  <meta name="description" content="Demo bakery shop: browse breads, biscuits, cakes and savoury bakes, add to cart, place a pickup or delivery order and track it online.">
+  <meta name="theme-color" content="#3B2318">
+  <link rel="canonical" href="{{SITE_URL}}/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{SITE_URL}}/">
+  <meta property="og:title" content="Gehun &amp; Gud Bakehouse (demo)">
+  <meta property="og:description" content="Order fresh bread, cakes and bakes online for pickup or delivery.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Bakery","name":"Gehun & Gud Bakehouse (demo)","url":"{{SITE_URL}}/","telephone":"+91 63647 10983","priceRange":"₹30 - ₹450","openingHours":"Mo-Su 07:00-20:00","address":{"@type":"PostalAddress","addressLocality":"Ghaziabad","addressCountry":"IN"}}
+  </script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="#home">Gehun &amp; Gud</a>
+      <nav aria-label="Main">
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#track">Track order</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="cart-btn" id="cart-open" type="button" aria-haspopup="dialog">
+        Cart <span class="count" id="cart-count" aria-label="items in cart">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="home" class="hero">
+      <div class="wrap split">
+        <div>
+          <h1>Bread is out of the oven at seven.</h1>
+          <p class="lead">A neighbourhood bakehouse for whole-wheat loaves, jaggery bakes and cakes made to order. Order online and pick up fresh, or get it delivered.</p>
+          <p class="actions">
+            <a class="btn" href="#menu">Order now</a>
+            <a class="btn ghost" href="#track">Track an order</a>
+          </p>
+          <p class="note">Demo website: the business, prices and timings are sample data.</p>
+        </div>
+        <div class="board">
+          <h2>Today's oven</h2>
+          <ol id="timetable">
+            <li data-time="07:00"><time datetime="07:00">7:00 am</time><span>Whole-wheat loaf and pav</span></li>
+            <li data-time="10:30"><time datetime="10:30">10:30 am</time><span>Jaggery banana cake</span></li>
+            <li data-time="13:00"><time datetime="13:00">1:00 pm</time><span>Biscuits and nankhatai</span></li>
+            <li data-time="16:30"><time datetime="16:30">4:30 pm</time><span>Puffs and buns</span></li>
+          </ol>
+          <p id="oven-status" role="status">Baked in four rounds, every day.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="menu-section">
+      <div class="wrap">
+        <h2>Our menu</h2>
+        <div class="controls">
+          <div class="search">
+            <label for="search" class="sr">Search the menu</label>
+            <input id="search" type="search" placeholder="Search bread, cake, puff..." autocomplete="off">
+          </div>
+          <div class="tabs" id="tabs" role="group" aria-label="Filter by category"></div>
+        </div>
+        <p id="result-count" class="sr" role="status"></p>
+        <div id="products" class="grid" aria-busy="true"></div>
+        <p id="empty" class="empty" hidden>Nothing matches your search. Clear the search or pick another category.</p>
+        <p id="load-error" class="empty" role="alert" hidden>The menu could not load. Check your connection and refresh the page.</p>
+      </div>
+    </section>
+
+    <section id="assistant" class="assist">
+      <div class="wrap split">
+        <div>
+          <h2>Not sure what to order?</h2>
+          <p>Tell us the occasion, a taste or a budget, for example "birthday for kids" or "snack for tea under 100".</p>
+        </div>
+        <div>
+          <form id="assist-form" novalidate>
+            <label for="assist-q">What are you looking for?</label>
+            <div class="inline">
+              <input id="assist-q" maxlength="300" autocomplete="off" placeholder="Something for tea time under 100">
+              <button class="btn" type="submit">Get ideas</button>
+            </div>
+          </form>
+          <div id="assist-out" role="status"></div>
+          <div id="assist-cards" class="mini-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap split">
+        <div>
+          <h2>About the bakehouse</h2>
+          <p>Gehun means wheat and gud means jaggery. The idea is simple: bake in small rounds through the day, so what you carry home is still fresh.</p>
+          <p>Doughs rest overnight, sweet bakes lean on jaggery, and the oven board lists what is coming next so you can time your visit.</p>
+        </div>
+        <div>
+          <h3>How ordering works</h3>
+          <ol class="steps">
+            <li><strong>Choose.</strong> Add breads, bakes and cakes to your cart.</li>
+            <li><strong>Order.</strong> Pick up at the shop or choose delivery. You pay when you collect or receive it.</li>
+            <li><strong>Track.</strong> Use your order number and mobile number below to see its status.</li>
+          </ol>
+          <p class="small">Cakes need one day's notice. We confirm cake orders on WhatsApp.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="track" class="alt">
+      <div class="wrap split">
+        <div>
+          <h2>Track your order</h2>
+          <p>Enter the order number from your confirmation, for example GG1004, and the mobile number you used.</p>
+        </div>
+        <div>
+          <form id="track-form" novalidate>
+            <label for="t-code">Order number</label>
+            <input id="t-code" autocomplete="off" maxlength="12" required>
+            <label for="t-phone">Mobile number</label>
+            <input id="t-phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" required>
+            <p class="err" id="t-err" role="alert"></p>
+            <button class="btn" type="submit">Check status</button>
+          </form>
+          <div id="t-out" role="status"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap split">
+        <div>
+          <h2>Contact us</h2>
+          <p>Questions, party orders or special requests? Send us a message and we will call you back.</p>
+          <p><a class="btn leaf" id="wa-direct" href="https://wa.me/916364710983?text=Hello%2C%20I%20have%20a%20question%20about%20an%20order." target="_blank" rel="noopener">Chat on WhatsApp</a></p>
+          <p><strong>Hours:</strong> 7 am to 8 pm, all days<br><strong>Location:</strong> Sample address, Ghaziabad</p>
+        </div>
+        <form id="enquiry" novalidate>
+          <label for="name">Your name</label>
+          <input id="name" name="name" autocomplete="name" required minlength="2" maxlength="60">
+          <p class="err" id="name-err"></p>
+          <label for="phone">Mobile number</label>
+          <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" required maxlength="14">
+          <p class="err" id="phone-err"></p>
+          <label for="topic">What is it about?</label>
+          <select id="topic" name="topic">
+            <option>Cake to order</option>
+            <option>Party or bulk order</option>
+            <option>Delivery question</option>
+            <option>Something else</option>
+          </select>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" required maxlength="600"></textarea>
+          <p class="err" id="message-err"></p>
+          <button class="btn" type="submit">Send message</button>
+          <p id="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Gehun &amp; Gud Bakehouse. A demo project built by Aditya Mishra with AI-assisted coding.</p>
+    </div>
+  </footer>
+
+  <dialog id="cart" aria-labelledby="cart-title">
+    <div class="cart-head">
+      <h2 id="cart-title">Your cart</h2>
+      <button class="icon-btn" id="cart-close" type="button" aria-label="Close cart">&times;</button>
+    </div>
+    <div id="cart-view">
+      <p id="cart-empty" class="empty">Your cart is empty. Add something from the menu.</p>
+      <ul id="cart-list" class="cart-list"></ul>
+      <p class="subtotal" id="cart-total-row" hidden><span>Total</span><strong id="cart-total"></strong></p>
+      <form id="order-form" novalidate hidden>
+        <p class="small" id="notice-note" hidden>Your cart has a cake that needs one day's notice. We will confirm the date on WhatsApp.</p>
+        <label for="o-name">Your name</label>
+        <input id="o-name" autocomplete="name" required maxlength="60">
+        <p class="err" id="o-name-err"></p>
+        <label for="o-phone">Mobile number</label>
+        <input id="o-phone" type="tel" inputmode="numeric" autocomplete="tel-national" required maxlength="14">
+        <p class="err" id="o-phone-err"></p>
+        <fieldset>
+          <legend>How do you want it?</legend>
+          <label class="radio"><input type="radio" name="fulfilment" value="pickup" checked> Pick up at the shop</label>
+          <label class="radio"><input type="radio" name="fulfilment" value="delivery"> Home delivery</label>
+        </fieldset>
+        <div id="address-wrap" hidden>
+          <label for="o-address">Delivery address</label>
+          <textarea id="o-address" rows="3" maxlength="250" autocomplete="street-address"></textarea>
+          <p class="err" id="o-address-err"></p>
+        </div>
+        <label for="o-notes">Notes for the baker (optional)</label>
+        <textarea id="o-notes" rows="2" maxlength="300"></textarea>
+        <p class="small">Pay when you collect or receive your order.</p>
+        <p class="err" id="order-error" role="alert"></p>
+        <button class="btn block" id="order-submit" type="submit">Place order</button>
+      </form>
+    </div>
+    <div id="done-view" hidden>
+      <p class="done-title">Order placed</p>
+      <p>Your order number is <strong id="done-code" class="code"></strong>. Keep it to track your order.</p>
+      <ul id="done-list" class="cart-list"></ul>
+      <p class="subtotal"><span>Total to pay</span><strong id="done-total"></strong></p>
+      <p><a class="btn leaf block" id="done-wa" href="#" target="_blank" rel="noopener">Send details on WhatsApp</a></p>
+      <p><button class="btn ghost block" id="done-close" type="button">Back to the menu</button></p>
+    </div>
+  </dialog>
+
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+  <noscript><p class="wrap">This shop needs JavaScript to show the menu and cart.</p></noscript>
+</body>
+</html>

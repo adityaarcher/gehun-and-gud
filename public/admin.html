@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin dashboard | Gehun &amp; Gud Bakehouse</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/admin.js" defer></script>
+</head>
+<body class="admin">
+  <header class="top">
+    <div class="wrap bar">
+      <span class="brand">Gehun &amp; Gud admin</span>
+      <a href="/" class="plain">View shop</a>
+      <button class="btn small ghost-light" id="logout" type="button" hidden>Log out</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section id="login" class="panel narrow" hidden>
+      <h1>Admin login</h1>
+      <form id="login-form" novalidate>
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+        <p class="err" id="login-err" role="alert"></p>
+        <button class="btn" type="submit">Log in</button>
+      </form>
+    </section>
+
+    <div id="app" hidden>
+      <div class="tabbar" role="tablist" aria-label="Dashboard sections">
+        <button role="tab" id="tab-overview" aria-controls="view-overview" aria-selected="true">Overview</button>
+        <button role="tab" id="tab-orders" aria-controls="view-orders" aria-selected="false">Orders <span class="pill" id="new-pill" hidden></span></button>
+        <button role="tab" id="tab-products" aria-controls="view-products" aria-selected="false">Products</button>
+        <button role="tab" id="tab-messages" aria-controls="view-messages" aria-selected="false">Messages <span class="pill" id="msg-pill" hidden></span></button>
+      </div>
+      <p id="app-error" class="err" role="alert"></p>
+
+      <section id="view-overview" role="tabpanel" aria-labelledby="tab-overview">
+        <h1>Overview</h1>
+        <div class="stats" id="stats"></div>
+        <h2>Best sellers</h2>
+        <ol id="top-list" class="plain-list"></ol>
+      </section>
+
+      <section id="view-orders" role="tabpanel" aria-labelledby="tab-orders" hidden>
+        <div class="row-head">
+          <h1>Orders</h1>
+          <div class="row-tools">
+            <label for="status-filter" class="sr">Filter by status</label>
+            <select id="status-filter">
+              <option value="">All statuses</option>
+              <option value="new">New</option>
+              <option value="preparing">Preparing</option>
+              <option value="ready">Ready</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+            <a class="btn small" href="/api/admin/orders.csv" download>Download CSV</a>
+          </div>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Order</th><th>Placed</th><th>Customer</th><th>Type</th><th>Items</th><th>Total</th><th>Status</th><th></th></tr></thead>
+          <tbody id="orders-body"></tbody>
+        </table></div>
+        <p id="orders-empty" class="empty" hidden>No orders yet.</p>
+      </section>
+
+      <section id="view-products" role="tabpanel" aria-labelledby="tab-products" hidden>
+        <div class="row-head">
+          <h1>Products</h1>
+          <button class="btn small" id="add-product" type="button">Add product</button>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Image</th><th>Name</th><th>Category</th><th>Price</th><th>On sale</th><th></th></tr></thead>
+          <tbody id="products-body"></tbody>
+        </table></div>
+      </section>
+
+      <section id="view-messages" role="tabpanel" aria-labelledby="tab-messages" hidden>
+        <h1>Customer messages</h1>
+        <ul id="messages-list" class="messages"></ul>
+        <p id="messages-empty" class="empty" hidden>No messages yet.</p>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="order-dialog" aria-labelledby="od-title">
+    <div class="dlg-head"><h2 id="od-title">Order</h2><button class="icon-btn" type="button" data-close aria-label="Close">&times;</button></div>
+    <div id="od-body"></div>
+  </dialog>
+
+  <dialog id="product-dialog" aria-labelledby="pd-title">
+    <div class="dlg-head"><h2 id="pd-title">Product</h2><button class="icon-btn" type="button" data-close aria-label="Close">&times;</button></div>
+    <form id="product-form" novalidate>
+      <label for="p-name">Name</label><input id="p-name" maxlength="80" required>
+      <label for="p-category">Category</label><select id="p-category"></select>
+      <label for="p-desc">Description</label><textarea id="p-desc" rows="3" maxlength="300"></textarea>
+      <div class="two">
+        <div><label for="p-price">Price in rupees</label><input id="p-price" type="number" min="1" max="100000" step="1" required></div>
+        <div><label for="p-unit">Unit, for example 250 g</label><input id="p-unit" maxlength="30"></div>
+      </div>
+      <label for="p-image">Image path or https link</label><input id="p-image" maxlength="300" placeholder="/images/products/pav.svg">
+      <label for="p-photo">Upload a photo, JPEG, PNG or WebP</label>
+      <input id="p-photo" type="file" accept="image/jpeg,image/png,image/webp">
+      <p class="small">The photo is resized and stored in the database. It replaces the image path above.</p>
+      <label for="p-tags">Search keywords</label><input id="p-tags" maxlength="120" placeholder="tea snack sweet">
+      <label class="radio"><input type="checkbox" id="p-available" checked> On sale (visible in the shop)</label>
+      <label class="radio"><input type="checkbox" id="p-notice"> Needs one day's notice</label>
+      <p class="err" id="p-err" role="alert"></p>
+      <button class="btn" type="submit">Save product</button>
+    </form>
+  </dialog>
+</body>
+</html>

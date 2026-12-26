@@ -1,0 +1,18 @@
+# Render Blueprint: New + > Blueprint > pick this repository.
+services:
+  - type: web
+    name: gehun-and-gud
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/config
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: DATABASE_URL
+        sync: false          # paste your Neon connection string
+      - key: ADMIN_PASSWORD
+        sync: false          # choose a strong password
+      - key: SESSION_SECRET
+        generateValue: true
